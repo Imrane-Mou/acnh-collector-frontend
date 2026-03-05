@@ -1,0 +1,21 @@
+image: local_vue
+
+stages:
+  - build
+
+build:
+  stage: build
+  only:
+    - tags
+  script:
+    - echo n | npm install --silent
+    - sonar-scanner -Dsonar.projectKey=acnhfront
+    - npm run build
+    - cd dist
+    - tar cvf archive.tar ./
+    - curl $CURL_PARAMS "https://binaries.artheriom.fr/artifactory/generic-local/acnh/prd/acnhfront-$CI_COMMIT_TAG.tar"
+
+code_insight:
+  stage: build
+  script:
+    - sonar-scanner -Dsonar.projectKey=acnhfront
