@@ -4,7 +4,7 @@
   "private": true,
   "author": "Artheriom",
   "scripts": {
-    "serve": "vue-cli-service serve --port 6969",
+    "serve": "NODE_OPTIONS=--openssl-legacy-provider vue-cli-service serve --port 6969",
     "build": "vue-cli-service build",
     "lint": "vue-cli-service lint"
   },
@@ -16,12 +16,10 @@
     "bootstrap-vue": "^2.5.0",
     "core-js": "^3.6.4",
     "luxon": "^1.23.0",
-    "node-sass": "^4.14.1",
-    "portal-vue": "latest",
-    "sass-loader": "^8.0.2",
+    "portal-vue": "2.1.7",
     "tiptap": "^1.26.6",
     "tiptap-extensions": "^1.28.6",
-    "vue": "^2.6.11",
+    "vue": "2.7.16",
     "vue-awesome-notifications": "^3.1.0",
     "vue-axios": "^2.1.5",
     "vue-datetime": "^1.0.0-beta.11",
@@ -44,7 +42,10 @@
     "babel-eslint": "^10.0.3",
     "eslint": "^6.7.2",
     "eslint-plugin-vue": "^6.1.2",
-    "vue-template-compiler": "^2.6.11"
+    "vue-template-compiler": "^2.7.0",
+    "sass": "^1.77.0",
+    "sass-loader": "^10.0.0",
+    "@babel/compat-data": "7.29.0"
   },
   "eslintConfig": {
     "root": true,

@@ -40,7 +40,7 @@
 </script>
 
 <style lang="scss" scoped>
-    .multiselect /deep/ {
+    .multiselect ::v-deep {
         .option__image {
             max-height: 100px;
         }

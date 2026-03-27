@@ -14,23 +14,5 @@
 
         <p>En espérant que ce petit outil vous soit utile !</p>
     </b-jumbotron>
-
-    <b-jumbotron class="welcomebg">
-        <template v-slot:header><span class="leaf"></span>A propos</template>
-
-        <hr class="my-4">
-
-        <p>Copyright (c) 2020 Artheriom - Distribué sous licence AGPL.
-            <br />
-            En utilisant le service, vous agréez aux <b-link to="/legals">mentions légales</b-link>.<br /><br />
-
-            Et si vous aimez le service, vous pouvez toujours :
-        </p>
-        <ul>
-            <li>Le partager</li>
-            <li><a href="https://paypal.me/pools/c/8oNz52D8jB" target="_blank" rel="nofollow">Faire un petit don</a>  ❤️</li>
-        </ul>
-
-    </b-jumbotron>
     </div>
 </template>
