@@ -1,21 +1,32 @@
-image: local_vue
+# ─────────────────────────────────────────────
+# GitLab CI — frontend service
+# Builds the Vue image with the right API URL baked in,
+# then pushes to the external registry.
+# ─────────────────────────────────────────────
 
 stages:
   - build
 
-build:
-  stage: build
-  only:
-    - tags
-  script:
-    - echo n | npm install --silent
-    - sonar-scanner -Dsonar.projectKey=acnhfront
-    - npm run build
-    - cd dist
-    - tar cvf archive.tar ./
-    - curl $CURL_PARAMS "https://binaries.artheriom.fr/artifactory/generic-local/acnh/prd/acnhfront-$CI_COMMIT_TAG.tar"
+variables:
+  REGISTRY: "registry.edu.forestier.re"
+  IMAGE_NAME: "$REGISTRY/imrane.moumad/frontend"
+  DOCKER_TLS_CERTDIR: "/certs"
+  VUE_APP_API: "http://api.imrane.moumad.uca-devops.ovh/"
 
-code_insight:
+build_image:
   stage: build
+  image: docker:26
+  services:
+    - docker:26-dind
+  before_script:
+    - echo "$REGISTRY_PASSWORD" | docker login "$REGISTRY" -u "$REGISTRY_USER" --password-stdin
   script:
-    - sonar-scanner -Dsonar.projectKey=acnhfront
+    - docker build
+        --build-arg VUE_APP_API="$VUE_APP_API"
+        -t "$IMAGE_NAME:$CI_COMMIT_SHORT_SHA"
+        -t "$IMAGE_NAME:latest"
+        .
+    - docker push "$IMAGE_NAME:$CI_COMMIT_SHORT_SHA"
+    - docker push "$IMAGE_NAME:latest"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
